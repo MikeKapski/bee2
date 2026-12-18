@@ -1711,11 +1711,14 @@ a {
     }
     .table_2_column_row{
         display: grid;
-        grid-template-columns: 300px auto;
+        grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
         padding-bottom: 3px;
     }
     .table_2_column_head{
         font-weight:600;
+    }
+    .table_2_column_value{
+        overflow-wrap: anywhere;
     }
     
 
@@ -2070,6 +2073,12 @@ a {
 
         .hidemobile{display:none;}
 
+        .table_2_column_row{
+            grid-template-columns: minmax(0, 1fr);
+            gap: 2px;
+            padding-bottom: 12px;
+        }
+
         .central_block_left h1{
             font-size: clamp(24px, 6vw, 36px);
         }
@@ -2405,9 +2414,6 @@ a {
     }
 
     @media(max-width:479px) { 
-        .table_2_column_row{
-            grid-template-columns: minmax(0, 1fr);
-        }
         .about_contacts_text{
             margin-left: 0;
         }

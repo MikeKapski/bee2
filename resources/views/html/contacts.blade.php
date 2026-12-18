@@ -70,75 +70,47 @@
                     </div>
                     
                     <div class="black_header">
-						<h2>Реквизиты компании</h2>
+						<h2>Реквизиты</h2>
 					</div>
 					
 					<div class="black_text">
-                        Карточка предприятия
+                        Карточка индивидуального предпринимателя
                         <div class="table_2_column">
                             <div class="table_2_column_row">
-                                <div class="table_2_column_head">Полное Наименование</div>
-                                <div class="table_2_column_value">Общество с ограниченной ответственностью «БИ КАРС»</div>
+                                <div class="table_2_column_head">Наименование</div>
+                                <div class="table_2_column_value">Индивидуальный предприниматель Вергазова Татьяна Александровна</div>
                             </div>
                             <div class="table_2_column_row">
-                                <div class="table_2_column_head">Сокращенное наименование</div>
-                                <div class="table_2_column_value">ООО «БИ КАРС»</div>
+                                <div class="table_2_column_head">ИНН</div>
+                                <div class="table_2_column_value">502239143527</div>
                             </div>
                             <div class="table_2_column_row">
-                                <div class="table_2_column_head">Юридический адрес</div>
-                                <div class="table_2_column_value">119501, Россия, г. Москва, Нежинская ул., дом 5, стр. 1, помещение 72</div>
+                                <div class="table_2_column_head">ОГРНИП</div>
+                                <div class="table_2_column_value">326774600961977</div>
                             </div>
                             <div class="table_2_column_row">
-                                <div class="table_2_column_head">Почтовый адрес</div>
-                                <div class="table_2_column_value">119501, Россия, г. Москва, Нежинская ул., дом 5, стр. 1, помещение 72</div>
+                                <div class="table_2_column_head">Расчётный счёт</div>
+                                <div class="table_2_column_value">40802810920001308366</div>
                             </div>
                             <div class="table_2_column_row">
-                                <div class="table_2_column_head">Телефон/факс</div>
-                                <div class="table_2_column_value">+7 (495) 790 36 33<br>+7 (968) 688 14 76</div>
-                            </div>
-                            <div class="table_2_column_row">
-                                <div class="table_2_column_head">ИНН/КПП</div>
-                                <div class="table_2_column_value">9731003518/772901001 </div>
-                            </div>
-                            <div class="table_2_column_row">
-                                <div class="table_2_column_head">ОГРН</div>
-                                <div class="table_2_column_value">1187746539100</div>
-                            </div>
-                            <div class="table_2_column_row">
-                                <div class="table_2_column_head">Расчётный счет</div>
-                                <div class="table_2_column_value">40702 810 0 3800 0191386</div>
-                            </div>
-                            <div class="table_2_column_row">
-                                <div class="table_2_column_head">Корреспондентский счет</div>
-                                <div class="table_2_column_value">30101 810 4 0000 0000225</div>
+                                <div class="table_2_column_head">Наименование банка</div>
+                                <div class="table_2_column_value">ООО "Банк Точка"</div>
                             </div>
                             <div class="table_2_column_row">
                                 <div class="table_2_column_head">БИК банка</div>
-                                <div class="table_2_column_value">044525225</div>
+                                <div class="table_2_column_value">044525104</div>
                             </div>
                             <div class="table_2_column_row">
-                                <div class="table_2_column_head">Банк</div>
-                                <div class="table_2_column_value">ПАО Сбербанк</div>
+                                <div class="table_2_column_head">ИНН банка</div>
+                                <div class="table_2_column_value">9721194461</div>
                             </div>
                             <div class="table_2_column_row">
-                                <div class="table_2_column_head">Отделение Банка</div>
-                                <div class="table_2_column_value">г. Москва, ул. Никулинская, 25</div>
+                                <div class="table_2_column_head">Корреспондентский счёт</div>
+                                <div class="table_2_column_value">30101810745374525104</div>
                             </div>
                             <div class="table_2_column_row">
-                                <div class="table_2_column_head">Директор</div>
-                                <div class="table_2_column_value">Вергазова Татьяна Александровна.<br>Действует на основании Устава</div>
-                            </div>
-                            <div class="table_2_column_row">
-                                <div class="table_2_column_head">Система налогообложения</div>
-                                <div class="table_2_column_value">Упрощённая. Не являемся плательщиком НДС.</div>
-                            </div>
-                            <div class="table_2_column_row">
-                                <div class="table_2_column_head">Веб-сайт</div>
-                                <div class="table_2_column_value">www.bee-cars.ru</div>
-                            </div>
-                            <div class="table_2_column_row">
-                                <div class="table_2_column_head">E-mail</div>
-                                <div class="table_2_column_value">info@bee-cars.ru</div>
+                                <div class="table_2_column_head">Юридический адрес банка</div>
+                                <div class="table_2_column_value">109044, Российская Федерация, г. Москва, вн.тер.г. муниципальный округ Южнопортовый, пер. 3-й Крутицкий, д.11, помещ. 7Н</div>
                             </div>
                         
                         </div>
