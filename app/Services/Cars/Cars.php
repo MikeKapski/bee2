@@ -80,6 +80,9 @@
 		/*Возврат ID  автомобиля по slug страницы*/
 		function ReturnCarIDBYSlug($slug){
 			$ID = CarsModel::where('Slug', '=', $slug)->value('ID');
+			if(empty($ID)){
+				$ID = CarsModel::where('PageUrl', '=', '/park-avto/'.$slug)->value('ID');
+			}
 			if(!empty($ID)){
 				return $ID;
 			} else {
@@ -89,6 +92,9 @@
 		/*Возврат PageID автомобиля по slug страницы*/
 		function ReturnPageIDBYSlug($slug){
 			$ID = CarsModel::where('Slug', '=', $slug)->value('PageID');
+			if(empty($ID)){
+				$ID = CarsModel::where('PageUrl', '=', '/park-avto/'.$slug)->value('PageID');
+			}
 			if(!empty($ID)){
 				return $ID;
 			} else {
@@ -183,6 +189,9 @@
 
 			$CarArray = [];
 			$GetCarCategory =  CarsTypesCollocationModel::where('CarID', '=', $CarID)->value('CarType');
+			if($GetCarCategory === null){
+				return $CarArray;
+			}
 
 			$whereData = [
 				['CarID', '!=', $CarID],
@@ -191,16 +200,11 @@
 
 			$Carslist= CarsTypesCollocationModel::where($whereData)->get();
 
-			if(!empty($Carslist)){
-
-				$i = 0;
-				foreach($Carslist as &$row){	
-
-					$CarArray[$i] = self::ReturnCar($row->CarID);
-					$i++;
-
+			foreach($Carslist as $row){
+				$car = self::ReturnCar($row->CarID);
+				if(!empty($car)){
+					$CarArray[] = $car;
 				}
-
 			}
 
 			return $CarArray;

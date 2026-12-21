@@ -115,6 +115,9 @@ use CarsBrands;
 
 				$PageID = Cars::ReturnPageIDBYSlug($slug);
 				$CarID  = Cars::ReturnCarIDBYSlug($slug);
+				if(!$CarID){
+					abort(404);
+				}
 				
 				$BreadCrumps        = Pages::ReturnBreadCrumps($PageID);
 				$CarInfo            = Cars::ReturnCar($CarID);
