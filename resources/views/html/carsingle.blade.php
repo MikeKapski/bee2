@@ -12,9 +12,10 @@
     if ($Detect->isMobile() || $Detect->isTablet()) { 
         $OrderAction = "FastDesctop";
     } 
+    $isChangan = $CarInfo['PageUrl'] === '/park-avto/changan-a06r';
     @endphp
 
-    <div class="defaultpage padd_0_135">
+    <div class="defaultpage padd_0_135{{ $isChangan ? ' changan-detail' : '' }}">
         <div class="htmlpageblock">
 
             <div class="Breadrumps">
@@ -24,7 +25,7 @@
             <div class="carsingle_screen">
                 <div class="carsingle_screen_left">
                     <div class="carsingle_screen_left_tiWrap">
-                        <div class="carsingle_screen_left_image{{ $CarInfo['PageUrl'] === '/park-avto/changan-a06r' ? ' changan-cutout' : '' }}">
+                        <div class="carsingle_screen_left_image{{ $isChangan ? ' changan-cutout' : '' }}">
                             <img src="{{ $CarInfo['CarImage'] }}" alt="{{ $CarInfo['Name'] }}"/>
                         </div>
                         <div class="carsingle_screen_left_text">
@@ -74,9 +75,44 @@
                 </div>
             </div>
 
+            @if($isChangan)
+                <div class="changan-gallery">
+                    <h2>Фотографии салона</h2>
+                    <div class="changan-gallery-grid">
+                        <figure>
+                            <img src="/img/cars/changan-a06r/interior-front.jpg" alt="Передняя часть салона Changan A06R" loading="lazy">
+                            <figcaption>Передняя часть салона</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="/img/cars/changan-a06r/interior-seats.jpg" alt="Задние сиденья Changan A06R" loading="lazy">
+                            <figcaption>Задние сиденья</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            @endif
+
             <div class="carsingle_screen">
                 <div class="carsingle_screen_left">
                     <h2 class="yeloow_header_h2">Технические характеристики</h2>
+                    @if($isChangan)
+                        <div class="changan-facts">
+                            @foreach([6 => 'Комплектация', 5 => 'Размеры', 4 => 'Батарея и запас хода', 1 => 'Силовая установка'] as $groupId => $title)
+                                <section class="changan-fact-card">
+                                    <h3>{{ $title }}</h3>
+                                    <dl>
+                                        @foreach($CarInfo['CarAdvantageSite'] as $advantage)
+                                            @if($advantage->car_advantage->GroupID == $groupId)
+                                                <div>
+                                                    <dt>{{ $advantage->car_advantage->Name }}</dt>
+                                                    <dd>{{ $advantage->AdvantageValue }}</dd>
+                                                </div>
+                                            @endif
+                                        @endforeach
+                                    </dl>
+                                </section>
+                            @endforeach
+                        </div>
+                    @else
                     @php if (!$Detect->isMobile() && !$Detect->isTablet()) { @endphp
                     <div class="car_advantage">
                         <div class="car_advantage_heading">
@@ -210,6 +246,7 @@
                         </div>
                     </div>
                     @php } @endphp
+                    @endif
                 
                 </div>
                 <div class="carsingle_screen_right">
