@@ -24,8 +24,8 @@
             <div class="carsingle_screen">
                 <div class="carsingle_screen_left">
                     <div class="carsingle_screen_left_tiWrap">
-                        <div class="carsingle_screen_left_image">
-                            <img src="{{ $CarInfo['CarImage'] }}"/>
+                        <div class="carsingle_screen_left_image{{ $CarInfo['PageUrl'] === '/park-avto/changan-a06r' ? ' changan-cutout' : '' }}">
+                            <img src="{{ $CarInfo['CarImage'] }}" alt="{{ $CarInfo['Name'] }}"/>
                         </div>
                         <div class="carsingle_screen_left_text">
                             {!! $CarInfo['CarText'] !!}

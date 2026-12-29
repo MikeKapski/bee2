@@ -50,11 +50,52 @@ class ChanganA06Seeder extends Seeder
                 ['CarID' => 10002, 'CategoryID' => 1],
                 [
                     'ImageName' => 'Changan A06R',
-                    'SitePachImage' => '/img/cars/changan-a06r/exterior-front.jpg',
-                    'FullPachImage' => '/img/cars/changan-a06r/exterior-front.jpg',
-                    'Extention' => 'jpg',
+                    'SitePachImage' => '/img/cars/changan-a06r/main-cutout.png',
+                    'FullPachImage' => '/img/cars/changan-a06r/main-cutout.png',
+                    'Extention' => 'png',
                 ],
             );
+
+            foreach ([
+                [10011, 6, 'Кузов', 'Лифтбек'],
+                [10012, 6, 'Мест', '5'],
+                [10013, 6, 'Привод', 'Задний'],
+                [10014, 5, 'Длина', '4885 мм'],
+                [10015, 5, 'Ширина', '1916 мм'],
+                [10016, 5, 'Высота', '1496 мм'],
+                [10017, 4, 'Батарея', '28,39 кВт·ч'],
+                [10018, 4, 'Запас хода на электротяге', '240 км (CLTC)'],
+                [10019, 4, 'Топливный бак', '60 л'],
+                [10020, 1, 'Силовая установка', 'Последовательный гибрид'],
+                [10021, 1, 'Мощность электромотора', '163 л.с.'],
+                [10022, 1, 'Бензиновый двигатель', '1,5 л (генератор)'],
+                [10023, 1, 'Разгон до 100 км/ч', '9,5 с'],
+            ] as [$id, $group, $name, $value]) {
+                $advantageId = DB::table('er_carsadvantage')
+                    ->where('GroupID', $group)
+                    ->where('Name', $name)
+                    ->value('ID');
+
+                if ($advantageId === null) {
+                    $occupied = DB::table('er_carsadvantage')->where('ID', $id)->exists();
+                    if ($occupied) {
+                        throw new RuntimeException("Характеристика #{$id} уже занята другим объектом.");
+                    }
+
+                    DB::table('er_carsadvantage')->insert([
+                        'ID' => $id,
+                        'GroupID' => $group,
+                        'Name' => $name,
+                        'Orders' => $id,
+                    ]);
+                    $advantageId = $id;
+                }
+
+                DB::table('er_carsadvantagecoll')->updateOrInsert(
+                    ['CarID' => 10002, 'AdvantageID' => $advantageId],
+                    ['AdvantageValue' => $value],
+                );
+            }
         });
     }
 

@@ -931,6 +931,12 @@ a {
             padding: 10px 0px;
             cursor: pointer;
         }
+        .car_brands_list_item_logo img{
+            display: block;
+            max-width: 53px;
+            max-height: 45px;
+            object-fit: contain;
+        }
         .car_brands_list_item_name{
             font-family: var(--font-family);
             font-weight: 400;
@@ -1050,6 +1056,15 @@ a {
         }
         .carsingle_screen_left_image{
 
+        }
+        .carsingle_screen_left_image.changan-cutout{
+            flex: 0 1 55%;
+            min-width: 0;
+        }
+        .carsingle_screen_left_image.changan-cutout img{
+            display: block;
+            width: 100%;
+            height: auto;
         }
         .carsingle_screen_left_text{
             padding: 15px 10px;

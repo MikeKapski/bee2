@@ -63,12 +63,18 @@ class ChanganA06Test extends TestCase
             $table->increments('ID');
             $table->integer('CarID');
             $table->integer('AdvantageID');
+            $table->string('AdvantageValue')->nullable();
         });
         Schema::create('er_carsadvantage', function (Blueprint $table): void {
             $table->increments('ID');
             $table->string('Name');
             $table->integer('GroupID');
             $table->integer('Orders');
+        });
+        Schema::create('er_cartypes_car_collocation', function (Blueprint $table): void {
+            $table->increments('ID');
+            $table->integer('CarID');
+            $table->integer('CarType');
         });
 
         DB::table('er_pages')->insert([
@@ -86,10 +92,20 @@ class ChanganA06Test extends TestCase
         $this->assertDatabaseHas('er_carbrands', ['BrandName' => 'Changan', 'BrandPageID' => 10001]);
         $this->assertDatabaseHas('er_photoscars', [
             'CarID' => 10002,
-            'SitePachImage' => '/img/cars/changan-a06r/exterior-front.jpg',
+            'SitePachImage' => '/img/cars/changan-a06r/main-cutout.png',
         ]);
+        $this->assertDatabaseCount('er_carsadvantagecoll', 13);
+        $this->assertDatabaseHas('er_carsadvantagecoll', [
+            'CarID' => 10002,
+            'AdvantageValue' => '163 л.с.',
+        ]);
+        $this->get('/park-avto/changan-a06r')
+            ->assertOk()
+            ->assertSee('4885 мм')
+            ->assertSee('163 л.с.')
+            ->assertSee('/img/cars/changan-a06r/main-cutout.png');
 
-        foreach ([5 => 13000, 6 => 11700, 10 => 11700, 11 => 10400, 20 => 10400, 21 => 7800, 40 => 7800] as $days => $price) {
+        foreach ([4 => 13000, 5 => 11700, 9 => 11700, 10 => 10400, 29 => 10400, 30 => 7800, 40 => 7800] as $days => $price) {
             $response = $this->post('/ajaxworker/', [
                 'action' => 'CalculatePriceCar',
                 'CarID' => 10002,
