@@ -13,9 +13,9 @@
             <div class="button-days-cols">Количество дней от:</div>
             <ul>
                 <li data-price-value="{{ $Price_1 }}">1</li>
-                <li data-price-value="{{ $Price_2 }}">5</li>
-                <li data-price-value="{{ $Price_3 }}">10</li>
-                <li class="active-car-card" data-price-value="{{ $Price_4 }}">30</li>
+                <li data-price-value="{{ $Price_2 }}">{{ $PageUrl === '/park-avto/changan-a06r' ? 6 : 5 }}</li>
+                <li data-price-value="{{ $Price_3 }}">{{ $PageUrl === '/park-avto/changan-a06r' ? 11 : 10 }}</li>
+                <li class="active-car-card" data-price-value="{{ $Price_4 }}">{{ $PageUrl === '/park-avto/changan-a06r' ? 21 : 30 }}</li>
             </ul>
         </div>
         <div class="row-100 main-car-card-order-price">

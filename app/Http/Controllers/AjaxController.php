@@ -100,16 +100,20 @@ use CarsBrands;
                 //Get Car
                 $CarInfo  = Cars::ReturnCar($CarID);
 
-                if($Days > 0 AND $Days < 5 ){
+                $SecondRateDay = $CarInfo['PageUrl'] === '/park-avto/changan-a06r' ? 6 : 5;
+                $ThirdRateDay = $CarInfo['PageUrl'] === '/park-avto/changan-a06r' ? 11 : 10;
+                $FourthRateDay = $CarInfo['PageUrl'] === '/park-avto/changan-a06r' ? 21 : 30;
+
+                if($Days > 0 AND $Days < $SecondRateDay ){
                     $PriceDay = $CarInfo['Price_1'];
                 }
-                if($Days >= 5 AND $Days < 10 ){
+                if($Days >= $SecondRateDay AND $Days < $ThirdRateDay ){
                     $PriceDay = $CarInfo['Price_2'];
                 }
-                if($Days >= 10 AND $Days < 30 ){
+                if($Days >= $ThirdRateDay AND $Days < $FourthRateDay ){
                     $PriceDay = $CarInfo['Price_3'];
                 }
-                if($Days >= 30 ){
+                if($Days >= $FourthRateDay ){
                     $PriceDay = $CarInfo['Price_4'];
                 }
 
@@ -153,16 +157,20 @@ use CarsBrands;
                 //Get Car
                 $CarInfo  = Cars::ReturnCar($CarID);
 
-                if($Days > 0 AND $Days < 5 ){
+                $SecondRateDay = $CarInfo['PageUrl'] === '/park-avto/changan-a06r' ? 6 : 5;
+                $ThirdRateDay = $CarInfo['PageUrl'] === '/park-avto/changan-a06r' ? 11 : 10;
+                $FourthRateDay = $CarInfo['PageUrl'] === '/park-avto/changan-a06r' ? 21 : 30;
+
+                if($Days > 0 AND $Days < $SecondRateDay ){
                     $PriceDay = $CarInfo['Price_1'];
                 }
-                if($Days >= 5 AND $Days < 10 ){
+                if($Days >= $SecondRateDay AND $Days < $ThirdRateDay ){
                     $PriceDay = $CarInfo['Price_2'];
                 }
-                if($Days >= 10 AND $Days < 30 ){
+                if($Days >= $ThirdRateDay AND $Days < $FourthRateDay ){
                     $PriceDay = $CarInfo['Price_3'];
                 }
-                if($Days >= 30 ){
+                if($Days >= $FourthRateDay ){
                     $PriceDay = $CarInfo['Price_4'];
                 }
 
