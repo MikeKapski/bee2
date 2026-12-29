@@ -103,6 +103,7 @@ class ChanganA06Test extends TestCase
             ->assertOk()
             ->assertSee('4885 мм')
             ->assertSee('163 л.с.')
+            ->assertSee('В салоне пять мест')
             ->assertSee('/img/cars/changan-a06r/main-cutout.png');
 
         foreach ([4 => 13000, 5 => 11700, 9 => 11700, 10 => 10400, 29 => 10400, 30 => 7800, 40 => 7800] as $days => $price) {
