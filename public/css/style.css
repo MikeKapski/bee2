@@ -696,6 +696,10 @@ a {
             width:100%;
             cursor: pointer;
         }
+        #Lazy_Car_10002 img{
+            aspect-ratio: 600 / 310;
+            object-fit: contain;
+        }
        
         .mc_hide{
             display: none;
